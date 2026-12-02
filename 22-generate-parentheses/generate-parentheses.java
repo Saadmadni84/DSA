@@ -1,23 +1,22 @@
-import java.util.*;
 
 class Solution {
     public List<String> generateParenthesis(int n) {
-        List<String> result = new ArrayList<>();
-        backtrack(result, "", 0, 0, n);
-        return result;
+       List<String> ls=new ArrayList<>();
+       
+       helper("",0,0,n,ls);
+       return ls;
     }
-
-    private void backtrack(List<String> result, String current, int open, int close, int max) {
-        if (current.length() == max * 2) {
-            result.add(current);
+    private void helper(String s,int o, int c,int max,List<String> ls){
+        if(s.length()==max*2){
+            ls.add(s);
             return;
         }
-
-        if (open < max) {
-            backtrack(result, current + "(", open + 1, close, max);
+        if(o<max){
+            helper(s+'(',o+1,c,max,ls);
         }
-        if (close < open) {
-            backtrack(result, current + ")", open, close + 1, max);
+        if(c<o){
+           
+             helper(s+')',o,c+1,max,ls);
         }
     }
 }
